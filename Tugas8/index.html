@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pokedex</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-red-500 text-white p-5 text-center">
+        <h1 class="text-3xl font-bold">My Pokedex</h1>
+        <p class="mt-2">Website Informasi Pokemon</p>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container mx-auto p-5">
+
+        <h2 class="text-2xl font-bold mb-4">
+            Daftar Pokemon
+        </h2>
+
+        <!-- Pencarian dan Filter -->
+        <div class="flex flex-col md:flex-row gap-3 mb-5">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari nama Pokemon..."
+                class="border p-2 rounded w-full"
+            >
+
+            <select id="filterType" class="border p-2 rounded">
+                <option value="">Semua Tipe</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="grass">Grass</option>
+                <option value="electric">Electric</option>
+                <option value="psychic">Psychic</option>
+                <option value="normal">Normal</option>
+                <option value="bug">Bug</option>
+                <option value="poison">Poison</option>
+            </select>
+
+            <button
+                onclick="cariPokemon()"
+                class="bg-red-500 text-white px-5 py-2 rounded">
+
+                Cari
+
+            </button>
+
+        </div>
+
+        <!-- Daftar Pokemon -->
+        <div id="pokemonList"
+            class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+            <p>Memuat Pokemon...</p>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Detail Pokemon -->
+    <div id="detailPokemon"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-5">
+
+        <div class="bg-white rounded-lg p-5 w-full max-w-sm text-center">
+
+            <h2 id="detailNama"
+                class="text-2xl font-bold mb-3">
+            </h2>
+
+            <img id="detailGambar"
+                class="w-40 mx-auto">
+
+            <div id="detailInfo" class="mt-4 text-left">
+            </div>
+
+            <button
+                onclick="tutupDetail()"
+                class="bg-red-500 text-white px-5 py-2 rounded mt-5">
+
+                Tutup
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

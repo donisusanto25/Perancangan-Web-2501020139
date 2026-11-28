@@ -1,0 +1,15 @@
+
+/* Mengatur tampilan halaman */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Tampilan kartu Pokemon */
+.pokemon-card {
+    transition: 0.3s;
+}
+
+/* Efek ketika mouse diarahkan ke kartu */
+.pokemon-card:hover {
+    transform: scale(1.05);
+}
