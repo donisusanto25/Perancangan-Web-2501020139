@@ -4,13 +4,13 @@ Repository ini berisi kumpulan tugas dan praktikum mata kuliah **Praktikum Peran
 
 ## 👨‍💻 Identitas
 
-**Nama:** Doni Susanto  
-**NIM:** 2501020139  
-**Program Studi:** Teknik Informatika   
-**Mata Kuliah:** Praktikum Perancangan Web  
-**Dosen Pengampu:** Berta Erwin Slam, S.T., M.Kom  
-**Asisten Dosen:** Muhammad Kika Haekal
-**Universitas:** Universitas Maritim Raja Ali Haji 
+**Nama:** Doni Susanto <br>
+**NIM:** 2501020139 <br>
+**Program Studi:** Teknik Informatika <br>
+**Mata Kuliah:** Praktikum Perancangan Web <br>
+**Dosen Pengampu:** Berta Erwin Slam, S.T., M.Kom <br>
+**Asisten Dosen:** Muhammad Kika Haekal <br>
+**Universitas:** Universitas Maritim Raja Ali Haji
 
 ## 📚 Tentang Repository
 
