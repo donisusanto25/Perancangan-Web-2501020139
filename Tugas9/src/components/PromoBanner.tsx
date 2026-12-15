@@ -1,0 +1,3 @@
+export default function PromoBanner() {
+  return <section className="promo" id="visit"><div className="container promo-inner"><div><p className="eyebrow">YOUR NEXT COFFEE STOP</p><h2>Hari ini butuh<br/><em>kopi yang enak.</em></h2><p>Mampir, pilih favoritmu, dan nikmati waktumu bersama Kossik.</p></div><a href="https://maps.app.goo.gl/YQtG8bUZeU5cx33MA" target="_blank" rel="noreferrer" className="button-light">Temukan lokasi <span>↗</span></a><span className="promo-decoration">K.</span></div></section>
+}

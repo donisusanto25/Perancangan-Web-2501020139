@@ -1,0 +1,3 @@
+export default function Footer() {
+  return <footer className="footer"><div className="container footer-main"><a className="footer-wordmark" href="#home">kossik<span>.</span></a><p>Coffee, made personal.</p><div className="footer-links"><a href="#menu">Menu</a><a href="#story">About</a><a href="#visit">Location</a><a href="https://instagram.com/kossik.id" target="_blank" rel="noreferrer">Instagram ↗</a></div></div><div className="container footer-bottom"><span>© 2026 Kossik.id. Made with care.</span><span>GOOD COFFEE. GOOD COMPANY.</span></div></footer>
+}
