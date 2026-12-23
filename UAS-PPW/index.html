@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Katalog produk UMKM Pesisir Gongsir. Temukan produk, ukuran, harga, dan cara pemesanannya.">
+    <title>Gongsir | Produk UMKM Pesisir</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="container navbar" aria-label="Navigasi utama">
+            <a class="brand" href="#beranda" aria-label="Gongsir, beranda"><img src="assets/logo-gongsir.png" alt="Logo Gongsir berbentuk gonggong" width="100" height="100"></a>
+            <div class="nav-links">
+                <a href="#katalog">Katalog</a>
+                <a href="#harga">Daftar harga</a>
+                <a href="#kontak">Hubungi<span class="desktop-only"> kami</span></a>
+            </div>
+            <a class="cart-link" href="#keranjang">Keranjang <span id="cart-count" aria-live="polite">0</span></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Bagian pembuka -->
+        <section class="hero" id="beranda">
+            <p class="hero-label">Katalog produk Gongsir</p>
+            <h1>Produk UMKM Pesisir</h1>
+            <p>Pilih produk Gongsir dan temukan cara memesannya.</p>
+            <a class="hero-button" href="#katalog">Lihat produk <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <!-- Katalog dan fitur pencarian -->
+        <section id="katalog" class="section" aria-labelledby="judul-katalog">
+            <h2 id="judul-katalog">Katalog produk</h2>
+            <div class="catalog-tools">
+                <div class="search-box">
+                    <label class="sr-only" for="search">Cari nama produk</label>
+                    <input type="search" id="search" placeholder="Cari nama produk..." autocomplete="off">
+                </div>
+                <div class="filters" aria-label="Filter kategori">
+                    <button class="filter active" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+                    <button class="filter" type="button" data-filter="camilan" aria-pressed="false">Camilan</button>
+                    <button class="filter" type="button" data-filter="bumbu" aria-pressed="false">Bumbu</button>
+                </div>
+            </div>
+            <p id="result-count" class="result-count" aria-live="polite">3 produk ditemukan</p>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card" data-product="kerupuk-gonggong" data-price="25000" data-category="camilan" data-name="Kerupuk gonggong">
+                    <img src="assets/kerupuk-gonggong.png" alt="Kemasan Gongsir kerupuk gonggong 100 gram dan kerupuk dalam mangkuk" width="1536" height="1024">
+                    <div class="product-info">
+                        <span class="category">Camilan</span>
+                        <h3>Kerupuk gonggong</h3>
+                        <p>Olahan laut dalam kemasan 100 gram.</p>
+                        <div class="product-price">
+                            <strong>Rp25.000</strong>
+                            <span>100 g</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="product-order" type="button" data-name="Kerupuk gonggong">Pesan sekarang</button>
+                            <button class="add-cart" type="button">+ Keranjang</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-product="sambal-bilis" data-price="30000" data-category="bumbu" data-name="Sambal bilis">
+                    <img src="assets/sambal-bilis.png" alt="Kemasan Gongsir sambal bilis 150 gram dengan sambal ikan bilis" width="1536" height="1024">
+                    <div class="product-info">
+                        <span class="category">Bumbu</span>
+                        <h3>Sambal bilis</h3>
+                        <p>Sambal ikan bilis dalam kemasan 150 gram.</p>
+                        <div class="product-price">
+                            <strong>Rp30.000</strong>
+                            <span>150 g</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="product-order" type="button" data-name="Sambal bilis">Pesan sekarang</button>
+                            <button class="add-cart" type="button">+ Keranjang</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-product="keripik-kelapa" data-price="20000" data-category="camilan" data-name="Keripik kelapa">
+                    <img src="assets/keripik-kelapa.png" alt="Kemasan Gongsir keripik kelapa 100 gram dengan keripik dan buah kelapa" width="1536" height="1024">
+                    <div class="product-info">
+                        <span class="category">Camilan</span>
+                        <h3>Keripik kelapa</h3>
+                        <p>Camilan kelapa dalam kemasan 100 gram.</p>
+                        <div class="product-price">
+                            <strong>Rp20.000</strong>
+                            <span>100 g</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="product-order" type="button" data-name="Keripik kelapa">Pesan sekarang</button>
+                            <button class="add-cart" type="button">+ Keranjang</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="empty-state" id="empty-state" hidden>
+                <h3>Produk tidak ditemukan</h3>
+                <p>Coba kata kunci lain atau tampilkan semua kategori.</p>
+                <button class="reset-button" id="reset-filter" type="button">Tampilkan semua produk</button>
+            </div>
+        </section>
+
+        <!-- Tabel perbandingan -->
+        <section id="harga" class="section" aria-labelledby="judul-harga">
+            <h2 id="judul-harga">Daftar harga</h2>
+            <p class="section-description">Bandingkan ukuran dan harga produk.</p>
+            <div class="table-wrapper">
+                <table>
+                    <caption class="sr-only">Daftar ukuran dan harga produk Gongsir</caption>
+                    <thead>
+                        <tr><th scope="col">Produk</th><th scope="col">Ukuran</th><th scope="col">Harga</th></tr>
+                    </thead>
+                    <tbody id="price-list">
+                        <tr data-product="kerupuk-gonggong"><td>Kerupuk gonggong</td><td>100 g</td><td>Rp25.000</td></tr>
+                        <tr data-product="sambal-bilis"><td>Sambal bilis</td><td>150 g</td><td>Rp30.000</td></tr>
+                        <tr data-product="keripik-kelapa"><td>Keripik kelapa</td><td>100 g</td><td>Rp20.000</td></tr>
+                        <tr id="empty-price" hidden><td colspan="3">Tidak ada produk yang sesuai.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Keranjang pesanan -->
+        <section id="keranjang" class="section cart-section" aria-labelledby="judul-keranjang">
+            <h2 id="judul-keranjang">Keranjang pesanan</h2>
+            <p class="section-description">Periksa jumlah produk sebelum memesan.</p>
+            <div class="cart-panel">
+                <div id="cart-empty" class="cart-empty">
+                    <strong>Keranjang masih kosong</strong>
+                    <p>Tambahkan produk dari katalog.</p>
+                </div>
+                <div id="cart-items" aria-live="polite"></div>
+                <div class="cart-total"><strong>Total pesanan</strong><strong id="cart-total">Rp 0</strong></div>
+                <div class="cart-actions">
+                    <button id="clear-cart" type="button">Kosongkan</button>
+                    <button id="checkout" type="button">Lanjut ke pemesanan</button>
+                </div>
+                <p id="cart-status" role="status" hidden></p>
+            </div>
+        </section>
+
+        <!-- Formulir minat -->
+        <section id="kontak" class="section contact" aria-labelledby="judul-kontak">
+            <div class="contact-intro">
+                <h2 id="judul-kontak">Tertarik dengan produk kami?</h2>
+                <p>Kirim pertanyaan terkait pemesanan, informasi produk, atau kemitraan melalui formulir ini.</p>
+            </div>
+            <form id="interest-form" novalidate>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="nama">Nama *</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" autocomplete="name" required aria-describedby="error-nama">
+                        <small class="error-message" id="error-nama"></small>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email" required aria-describedby="error-email">
+                        <small class="error-message" id="error-email"></small>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="topik">Topik *</label>
+                    <select id="topik" name="topik" required aria-describedby="error-topik">
+                        <option value="">Pilih topik</option>
+                        <option value="pemesanan">Pemesanan</option>
+                        <option value="informasi-produk">Informasi produk</option>
+                        <option value="kemitraan">Kemitraan</option>
+                    </select>
+                    <small class="error-message" id="error-topik"></small>
+                </div>
+                <p class="topic-hint">Pilihan: Pemesanan · Informasi produk · Kemitraan</p>
+                <div class="field">
+                    <label for="pesan">Pesan *</label>
+                    <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pertanyaan Anda..." required aria-describedby="error-pesan"></textarea>
+                    <small class="error-message" id="error-pesan"></small>
+                </div>
+                <button type="submit" class="submit-button">Kirim pertanyaan</button>
+                <p id="form-status" class="form-status" role="status" hidden></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Gongsir. &nbsp;·&nbsp; Produk UMKM Pesisir</p>
+    </footer>
+</body>
+</html>

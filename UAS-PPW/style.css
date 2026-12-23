@@ -1,0 +1,133 @@
+/* Gongsir — kode tampilan dari desain Figma desktop, tablet, dan HP. */
+@font-face { font-family: Inter; src: url("assets/fonts/Inter_400Regular.ttf"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: Inter; src: url("assets/fonts/Inter_700Bold.ttf"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: Manrope; src: url("assets/fonts/Manrope_700Bold.ttf"); font-weight: 700 900; font-display: swap; }
+:root {
+    --background: #f7f7f1;
+    --white: #fff;
+    --text: #153b3b;
+    --muted: #596c69;
+    --primary: #126b64;
+    --dark: #124d49;
+    --light: #e5f0e9;
+    --border: #d7e2dc;
+    --sand: #f5e7cf;
+    --error: #a42222;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 14px/1.35 Inter, "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--background); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: Manrope, Inter, sans-serif; font-weight: 800; }
+h2 { font-size: 32px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #bb7c33; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.container { width: min(1104px, calc(100% - 64px)); margin-inline: auto; }
+main { display: flex; flex-direction: column; gap: 42px; padding-block: 32px 46px; }
+section { scroll-margin-top: 20px; }
+.section { display: flex; flex-direction: column; gap: 12px; }
+.section-description { color: var(--muted); }
+/* Navbar dan hero */
+.header { background: var(--white); }
+.navbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; }
+.brand, .brand img { display: block; width: 100px; height: 100px; object-fit: contain; flex-shrink: 0; }
+.nav-links { display: flex; gap: 28px; width: 330px; justify-content: flex-end; align-items: center; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.nav-links a:first-child { color: var(--text); font-weight: 600; }
+.nav-links a:hover { color: var(--primary); }
+.cart-link { width: 134px; display: flex; align-items: center; justify-content: center; gap: 7px; background: var(--primary); color: white; padding: 10px; border-radius: 9px; font-size: 13px; font-weight: 600; line-height: normal; }
+.cart-link span { min-width: 24px; text-align: center; padding: 3px; border-radius: 12px; background: white; color: var(--primary); font-size: 12px; font-weight: 700; }
+.hero { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 42px; background: var(--dark); color: white; border-radius: 20px; }
+.hero-label { color: #d5eee1; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.hero h1 { font-size: 54px; }
+.hero > p:not(.hero-label) { font-size: 19px; color: #e1f1eb; }
+.hero-button { display: inline-flex; justify-content: center; width: 145px; gap: 4px; padding: 13px; border-radius: 8px; background: var(--sand); color: var(--dark); font-size: 13px; font-weight: 700; }
+.hero-button:hover { background: #ebd5ae; }
+/* Pencarian dan filter kategori */
+#katalog { gap: 16px; }
+.catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.search-box { width: min(440px, 100%); background: white; border-radius: 10px; }
+.search-box input { width: 100%; border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 13px; background: white; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.filter { padding: 10px 16px; border: 1px solid var(--border); border-radius: 20px; color: var(--muted); background: white; font-size: 13px; font-weight: 600; }
+.filter.active { background: var(--primary); color: white; border-color: var(--primary); }
+.filter:hover { border-color: var(--primary); }
+.result-count { font-size: 13px; color: var(--muted); font-weight: 500; }
+/* Kartu produk */
+.product-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.product-card { display: flex; flex-direction: column; width: calc((100% - 48px) / 3); border-radius: 16px; overflow: hidden; background: white; outline: 1px solid var(--border); outline-offset: -1px; }
+.product-card img { width: 100%; display: block; height: 168px; object-fit: cover; object-position: center 40%; }
+.product-card[data-product="keripik-kelapa"] img { object-position: center 50%; }
+.product-info { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 16px; }
+.category { color: var(--primary); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.product-info h3 { font-size: 21px; }
+.product-info p { color: var(--muted); font-size: 14px; flex: 1; }
+.product-price { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.product-price strong { color: var(--primary); font-size: 19px; }
+.product-price span { color: var(--muted); font-size: 13px; font-weight: 500; }
+.product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.product-actions button, .cart-actions button { border: 1px solid transparent; border-radius: 8px; padding: 10px 7px; font-size: 13px; font-weight: 600; line-height: normal; }
+.product-actions button { min-height: 44px; }
+.product-order, #checkout, .submit-button { background: var(--primary); color: white; }
+.add-cart, #clear-cart, .reset-button { color: var(--dark); background: var(--light); }
+.product-actions .add-cart { border-color: #c7dbd1; }
+.product-order:hover, #checkout:hover, .submit-button:hover, .cart-link:hover { background: var(--dark); }
+.add-cart:hover, #clear-cart:hover { background: #d3e6da; }
+.empty-state { padding: 24px 16px; border: 1px dashed var(--border); border-radius: 16px; background: white; text-align: center; }
+.empty-state p { color: var(--muted); margin: 8px 0 12px; }
+.reset-button { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+/* Tabel harga */
+.table-wrapper { border-radius: 14px; overflow: hidden; background: white; outline: 1px solid var(--border); outline-offset: -1px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 20px; font-size: 15px; line-height: 1.3; }
+th { background: var(--light); font-weight: 600; }
+td { border-top: 1px solid var(--border); }
+th:first-child { width: 54%; }
+th:nth-child(2) { width: 20%; }
+td:last-child { color: var(--primary); font-weight: 600; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+#empty-price td { color: var(--muted); text-align: center; }
+/* Keranjang */
+.cart-section h2 { font-size: 30px; line-height: normal; }
+.cart-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: white; border-radius: 14px; outline: 1px solid var(--border); outline-offset: -1px; }
+.cart-empty { display: flex; flex-direction: column; gap: 4px; background: var(--light); padding: 14px; border-radius: 8px; line-height: normal; }
+.cart-empty strong { font-size: 15px; font-weight: 600; }
+.cart-empty p { font-size: 13px; color: var(--muted); }
+#cart-items:empty { display: none; }
+.cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding-block: 10px; }
+.cart-item + .cart-item { border-top: 1px solid var(--border); }
+.cart-item-name { font-weight: 600; }
+.cart-item-price { color: var(--muted); font-size: 12px; }
+.quantity { display: flex; align-items: center; gap: 8px; }
+.quantity button { width: 32px; height: 32px; color: var(--dark); background: var(--light); border: 1px solid var(--border); border-radius: 6px; font-weight: 700; }
+.cart-subtotal { color: var(--primary); font-weight: 700; white-space: nowrap; }
+.remove-item { background: none; border: 0; color: var(--error); font-size: 12px; padding: 4px 0; }
+.cart-total { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; line-height: normal; }
+#cart-total { color: var(--primary); font-size: 20px; }
+.cart-actions { display: grid; grid-template-columns: 150px 1fr; gap: 8px; }
+.cart-actions button { padding: 12px 7px; }
+#cart-status { font-size: 13px; color: var(--error); }
+/* Formulir minat */
+.contact { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); align-items: start; gap: 40px; background: var(--light); border-radius: 18px; padding: 32px; }
+.contact-intro { display: flex; flex-direction: column; gap: 10px; }
+.contact-intro p { color: var(--muted); font-size: 14px; }
+form, .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+form { gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; color: var(--text); background: white; border: 1px solid var(--border); border-radius: 8px; padding: 13px; font-size: 14px; }
+.field select:invalid { color: var(--muted); }
+.field textarea { resize: vertical; min-height: 94px; height: 94px; }
+.topic-hint { font-size: 12px; color: var(--muted); }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.error-message { color: var(--error); font-size: 12px; }
+.error-message:empty { display: none; }
+.submit-button { border: none; border-radius: 10px; padding: 13px; font-weight: 600; }
+.form-status { padding: 12px; border: 1px solid #79af96; border-radius: 8px; background: #f2fff6; color: var(--dark); }
+.form-status.error { background: #fff1f0; border-color: #d48a81; color: var(--error); }
+footer { background: var(--dark); color: white; text-align: center; padding: 28px 16px; font-weight: 600; }
